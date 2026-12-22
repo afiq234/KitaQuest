@@ -1,0 +1,44 @@
+{
+  "name": "kitaquest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KitaQuest — an open, Nostr-based quest board where neighbours post real-life quests and adventurers earn XP, reputation and rewards. Guild node (API + relay); the web client lives in web/.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c yellow,cyan \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch --tsconfig tsconfig.server.json src/server.ts",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "tsup",
+    "build:web": "npm --prefix web run build",
+    "start": "NODE_ENV=production node dist/server/server.js",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && npm --prefix web run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "install:web": "npm --prefix web install"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "nostr-tools": "2.26.1",
+    "ws": "8.23.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/ws": "8.18.2",
+    "concurrently": "9.2.5",
+    "tsup": "8.5.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "esbuild@0.28.2": true
+  }
+}

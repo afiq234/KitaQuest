@@ -1,0 +1,17 @@
+services:
+  kitaquest:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      KQ_SEED_DEMO: "true"
+      # temporary admin — change before exposing publicly
+      KQ_ADMIN_USERNAME: "admin"
+      KQ_ADMIN_PASSWORD: "change-me-please"
+      KQ_MODERATION_MODE: "manual"
+    volumes:
+      - kitaquest-data:/data
+    restart: unless-stopped
+
+volumes:
+  kitaquest-data:
