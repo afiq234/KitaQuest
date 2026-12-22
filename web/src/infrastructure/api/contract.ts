@@ -29,6 +29,16 @@ export interface AuthorDTO {
   reputation: number;
 }
 
+export interface ActivityDTO {
+  id: string;
+  type: "quest_posted" | "quest_applied" | "quest_assigned" | "quest_submitted" | "quest_completed" | "comment";
+  actor: AuthorDTO;
+  questAddress: string;
+  questTitle: string;
+  xp?: number;
+  at: number;
+}
+
 export interface TavernDTO {
   address: string;
   slug: string;

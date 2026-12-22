@@ -38,6 +38,11 @@ export function useTopAdventurers(limit = 5) {
   return useQuery({ queryKey: queryKeys.adventurers.top(limit), queryFn: () => catalog.topAdventurers(limit), staleTime: 60_000 });
 }
 
+export function useRecentActivity(limit = 8) {
+  const { catalog } = useUseCases();
+  return useQuery({ queryKey: queryKeys.activity.recent(limit), queryFn: () => catalog.recentActivity(limit), refetchInterval: 30_000 });
+}
+
 export function useModerationQueue(status: ModerationStatus) {
   const { moderation } = useUseCases();
   return useQuery({ queryKey: queryKeys.moderation.queue(status), queryFn: () => moderation.queue(status) });

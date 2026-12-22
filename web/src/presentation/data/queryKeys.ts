@@ -13,6 +13,10 @@ export const queryKeys = {
     one: (id: string) => ["adventurers", id] as const,
     top: (limit: number) => ["adventurers", "top", limit] as const,
   },
+  activity: {
+    all: ["activity"] as const,
+    recent: (limit: number) => ["activity", "recent", limit] as const,
+  },
   moderation: {
     all: ["moderation"] as const,
     queue: (status: ModerationStatus) => ["moderation", "queue", status] as const,

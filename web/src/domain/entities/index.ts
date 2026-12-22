@@ -5,3 +5,4 @@ export * from "./moderation";
 export * from "./quest";
 export * from "./account";
 export * from "./adventurer";
+export * from "./activity";

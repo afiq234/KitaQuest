@@ -4,6 +4,7 @@
  */
 import type {
   Account,
+  Activity,
   Adventurer,
   Category,
   Moderation,
@@ -45,6 +46,10 @@ export interface CategoryRepository {
 export interface AdventurerRepository {
   get(id: string): Promise<Adventurer>;
   leaderboard(limit: number): Promise<Adventurer[]>;
+}
+
+export interface ActivityRepository {
+  recent(limit: number): Promise<Activity[]>;
 }
 
 export interface ModerationItem {

@@ -1,4 +1,5 @@
 import type {
+  ActivityRepository,
   AdventurerRepository,
   AuthRepository,
   CategoryRepository,
@@ -12,6 +13,7 @@ import { RequestError } from "@/domain";
 import type { HttpClient } from "../http/HttpClient";
 import type {
   AccountDTO,
+  ActivityDTO,
   AdventurerDTO,
   AuthResultDTO,
   ModerationDTO,
@@ -21,7 +23,7 @@ import type {
   QuestRefDTO,
   TavernDTO,
 } from "../api/contract";
-import { toAccount, toAdventurer, toCategory, toModeration, toQuestDetail, toQuestDraftDTO, toQuestSummary, toSession } from "../api/mappers";
+import { toAccount, toActivity, toAdventurer, toCategory, toModeration, toQuestDetail, toQuestDraftDTO, toQuestSummary, toSession } from "../api/mappers";
 
 const questPath = (ref: QuestRef) => `/quests/${encodeURIComponent(ref.giverId)}/${encodeURIComponent(ref.slug)}`;
 
@@ -121,6 +123,14 @@ export class HttpAdventurerRepository implements AdventurerRepository {
 
   async leaderboard(limit: number) {
     return (await this.http.get<AdventurerDTO[]>("/leaderboard", { limit })).map(toAdventurer);
+  }
+}
+
+export class HttpActivityRepository implements ActivityRepository {
+  constructor(private readonly http: HttpClient) {}
+
+  async recent(limit: number) {
+    return (await this.http.get<ActivityDTO[]>("/activity", { limit })).map(toActivity);
   }
 }
 

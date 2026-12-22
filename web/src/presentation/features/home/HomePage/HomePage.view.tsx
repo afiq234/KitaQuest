@@ -5,6 +5,7 @@ import { to } from "../../../routes";
 import { initials } from "../../../shared/lib/format";
 import { QuestTile } from "../../../shared/quest";
 import { EmptyState, ErrorCallout, RouterLink } from "../../../shared/ui";
+import { ActivityFeed } from "./ActivityFeed";
 import type { HomeViewModel } from "./HomePage.presenter";
 
 function SectionHeader({ title, link }: { title: string; link?: { to: string; label: string } }) {
@@ -29,7 +30,7 @@ const TileSkeletons = ({ count }: { count: number }) => (
 );
 
 /** Passive view (MVP): renders the view model, no data fetching. */
-export function HomePageView({ greetingName, categories, topRewards, fresh, adventurers }: HomeViewModel) {
+export function HomePageView({ greetingName, activity, categories, topRewards, fresh, adventurers }: HomeViewModel) {
   return (
     <Flex direction="column" gap="7">
       {/* hero */}
@@ -53,6 +54,11 @@ export function HomePageView({ greetingName, categories, topRewards, fresh, adve
           </Flex>
         </Flex>
       </Card>
+
+      {/* guild forum: recent quest updates */}
+      <section>
+        <ActivityFeed {...activity} />
+      </section>
 
       {/* categories */}
       <section>

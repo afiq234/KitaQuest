@@ -2,6 +2,7 @@
 import type { Repositories } from "@/application";
 import { HttpClient, type HttpClientOptions } from "./http/HttpClient";
 import {
+  HttpActivityRepository,
   HttpAdventurerRepository,
   HttpAuthRepository,
   HttpCategoryRepository,
@@ -18,6 +19,7 @@ export function createHttpRepositories(options: HttpClientOptions): Repositories
     quests: new HttpQuestRepository(http),
     categories: new HttpCategoryRepository(http),
     adventurers: new HttpAdventurerRepository(http),
+    activity: new HttpActivityRepository(http),
     moderation: new HttpModerationRepository(http),
   };
 }
