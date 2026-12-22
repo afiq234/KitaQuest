@@ -31,6 +31,7 @@ function useInvalidateQuests() {
       client.invalidateQueries({ queryKey: queryKeys.quests.all }),
       client.invalidateQueries({ queryKey: queryKeys.adventurers.all }),
       client.invalidateQueries({ queryKey: queryKeys.categories }),
+      client.invalidateQueries({ queryKey: queryKeys.activity.all }),
     ]);
 }
 

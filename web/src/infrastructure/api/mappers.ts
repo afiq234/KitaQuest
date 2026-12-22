@@ -1,5 +1,6 @@
 import type {
   Account,
+  Activity,
   Adventurer,
   Category,
   CategoryRef,
@@ -14,6 +15,7 @@ import type {
 } from "@/domain";
 import type {
   AccountDTO,
+  ActivityDTO,
   AdventurerDTO,
   AuthResultDTO,
   AuthorDTO,
@@ -150,6 +152,15 @@ export const toAdventurer = (a: AdventurerDTO): Adventurer => ({
     rating: c.rating,
     completedAt: date(c.completedAt),
   })),
+});
+
+export const toActivity = (a: ActivityDTO): Activity => ({
+  id: a.id,
+  type: a.type,
+  actor: toPerson(a.actor),
+  quest: { ref: refFromAddress(a.questAddress), title: a.questTitle },
+  xp: a.xp,
+  at: date(a.at),
 });
 
 export const toAccount = (a: AccountDTO): Account => ({
